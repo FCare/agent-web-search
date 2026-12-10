@@ -698,6 +698,9 @@ async def main():
     nexus.subscribe("common/user_connected", on_user_connected)
     nexus.subscribe(SERVICE_REQUEST_TOPIC, on_service_search_request)
     nexus.start_listening()
+    # Interface HTTP directe pour le backend full duplex (sans Nexus), voir direct_http.py
+    import direct_http
+    asyncio.create_task(direct_http.serve(__import__("sys").modules[__name__], "create_nexus_client", on_user_connected))
     logger.info(
         f"Search service démarré — ddgs text={','.join(DDGS_TEXT_BACKENDS)} "
         f"news={','.join(DDGS_NEWS_BACKENDS)}, fallback AnySearch"
